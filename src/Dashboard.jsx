@@ -40,19 +40,19 @@ const PlanModal = ({ show, onSelectPlan, userEmail, userUid }) => {
     {
       id: 'basic',
       name: 'Basic Plan',
-      price: '$9.99/month',
+      price: '₹699/month',
       features: ['Up to 10 projects', '5GB storage', 'Basic support']
     },
     {
       id: 'pro',
       name: 'Pro Plan',
-      price: '$19.99/month',
+      price: '₹1,399/month',
       features: ['Unlimited projects', '50GB storage', 'Priority support', 'Advanced analytics']
     },
     {
       id: 'enterprise',
       name: 'Enterprise Plan',
-      price: '$49.99/month',
+      price: '₹3,499/month',
       features: ['Unlimited projects', '500GB storage', '24/7 support', 'Dedicated account manager', 'Custom integrations']
     }
   ];
@@ -548,11 +548,16 @@ const InvoiceCard = () => {
     }
   };
 
+  // Custom Rupee icon component
+  const RupeeIcon = () => (
+    <span style={{ fontSize: '18px', fontWeight: 'bold' }}>₹</span>
+  );
+
   // Cash Flow Pipeline Data
   const cashFlowStages = [
     { name: 'Draft', value: invoiceData.statusCounts.draft, color: '#8884d8', icon: <FiFileText /> },
     { name: 'Pending', value: invoiceData.statusCounts.pending, color: '#83a6ed', icon: <FiFileText /> },
-    { name: 'Paid', value: invoiceData.statusCounts.paid, color: '#8dd1e1', icon: <FiDollarSign /> },
+    { name: 'Paid', value: invoiceData.statusCounts.paid, color: '#8dd1e1', icon: <RupeeIcon /> }, // Replaced FiDollarSign with RupeeIcon
     { name: 'Overdue', value: 0, color: '#82ca9d', icon: <FiFileText /> },
     { name: 'Cancelled', value: customLeadsData.cancelled, color: '#a4de6c', icon: <FiFileText /> }
   ];
@@ -636,7 +641,7 @@ const InvoiceCard = () => {
           <div className="card-header">
             <span className={`card-title ${darkMode ? 'text-light' : ''}`}>Total Amount</span>
             <div className={`card-icon ${darkMode ? 'dark-icon' : ''}`}>
-              <FiDollarSign size={18} className={darkMode ? 'text-light' : ''} />
+              <span className={darkMode ? 'text-light' : ''}>₹</span>
             </div>
           </div>
           <div className={`card-value ${darkMode ? 'text-light' : ''}`}>
@@ -835,6 +840,15 @@ const InvoiceCard = () => {
             <div className="stats-item">
               <div className={`stats-value ${darkMode ? 'text-light' : 'text-dark'}`}>50%</div>
               <div className={`stats-label ${darkMode ? 'text-light' : 'text-dark'}`}>Conversion Rate</div>
+            </div>
+            <div className="stats-item">
+              <div className={`stats-value ${darkMode ? 'text-light' : 'text-dark'}`}>
+                ₹{invoiceData.totalAmount.toLocaleString('en-IN', {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2
+                })}
+              </div>
+              <div className={`stats-label ${darkMode ? 'text-light' : 'text-dark'}`}>Total Revenue</div>
             </div>
           </div>
         </div>

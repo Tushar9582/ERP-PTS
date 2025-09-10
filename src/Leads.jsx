@@ -317,14 +317,13 @@ reader.readAsArrayBuffer(file);
 
   return (
     <div className={`responsive-container ${darkMode ? "dark-mode" : ""}`}>
-      <div className={`card ${darkMode ? "bg-dark" : "bg-white"}`}>
+      <div className={`card ${darkMode ? "bg-dark text-light" : "bg-white"}`}>
         <div className="card-header d-flex justify-content-between align-items-center">
           <h2 className="mb-0">Leads Management</h2>
           <div className="d-flex gap-2 flex-wrap">
             <button 
               className="btn btn-primary"
               onClick={() => setIsFormOpen(true)}
-              style={{backgroundColor: '#a4b6c9ff', borderColor: '#007bff'}}
             >
               Add Lead
             </button>
@@ -332,7 +331,6 @@ reader.readAsArrayBuffer(file);
               className="btn btn-danger"
               onClick={handleDeleteAllLeads}
               disabled={!leads.length}
-              style={{backgroundColor: '#ae7d82ff', borderColor: '#dc3545'}}
             >
               Delete All
             </button>
@@ -340,11 +338,10 @@ reader.readAsArrayBuffer(file);
               className="btn btn-success"
               onClick={exportToExcel}
               disabled={excelLoading}
-              style={{backgroundColor: '#9bb5d1ff', borderColor: '#007bff'}}
             >
               {excelLoading ? "Exporting..." : "Export Excel"}
             </button>
-            <label className="btn btn-success mb-0 position-relative" style={{backgroundColor: '#9ad1a7ff', borderColor: '#28a745'}}>
+            <label className="btn btn-info text-light mb-0 position-relative">
               {uploadLoading ? "Processing..." : "Import Excel"}
               <input
                 type="file"
@@ -399,14 +396,12 @@ reader.readAsArrayBuffer(file);
                         className="btn btn-sm btn-success me-1"
                         onClick={() => handleWhatsAppClick(lead.phone)}
                         disabled={!lead.phone}
-                        style={{backgroundColor: '#28a745', borderColor: '#28a745'}}
                       >
                         <FaWhatsapp />
                       </button>
                       <button
                         className="btn btn-sm btn-danger"
                         onClick={() => handleDeleteLead(lead.id)}
-                        style={{backgroundColor: '#dc3545', borderColor: '#dc3545'}}
                       >
                         <FaTrash />
                       </button>
@@ -428,18 +423,15 @@ reader.readAsArrayBuffer(file);
       {/* Add Lead Modal */}
       {isFormOpen && (
         <div className="modal-overlay">
-          <div className={`modal-content ${darkMode ? "bg-dark" : ""}`}>
-            <div className="modal-header1 d-flex justify-content-between align-items-center">
+          <div className={`modal-content ${darkMode ? "bg-dark text-light" : ""}`}>
+            <div className="modal-header d-flex justify-content-between align-items-center">
               <h5 className="modal-title">Add New Lead</h5>
               <button
                 type="button"
-                className="btn-close"
+                className={`btn-close ${darkMode ? "btn-close-white" : ""}`}
                 onClick={() => setIsFormOpen(false)}
                 aria-label="Close"
-                style={{color: '#000', backgroundColor: 'transparent', border: 'none', fontSize: '1.5rem', marginLeft: 'auto'}}
-              >
-                &times;
-              </button>
+              />
             </div>
             <div className="modal-body">
               <form onSubmit={handleSubmit}>
@@ -461,7 +453,7 @@ reader.readAsArrayBuffer(file);
                     )}
                   </div>
                 ))}
-                <button type="submit" className="btn btn-primary w-100" style={{backgroundColor: '#007bff', borderColor: '#007bff'}}>
+                <button type="submit" className="btn btn-primary w-100">
                   Submit
                 </button>
               </form>
@@ -473,14 +465,14 @@ reader.readAsArrayBuffer(file);
       {/* Excel Preview Modal */}
       {isPreviewOpen && (
         <div className="modal-overlay">
-          <div className={`modal-content ${darkMode ? "bg-dark" : ""}`}>
+          <div className={`modal-content ${darkMode ? "bg-dark text-light" : ""}`}>
             <div className="modal-header">
               <h5 className="modal-title">
                 Preview Data ({previewData.length} records)
               </h5>
               <button
                 type="button"
-                className="btn-close"
+                className={`btn-close ${darkMode ? "btn-close-white" : ""}`}
                 onClick={() => setIsPreviewOpen(false)}
                 aria-label="Close"
               />
@@ -534,7 +526,6 @@ reader.readAsArrayBuffer(file);
                 className="btn btn-success"
                 onClick={confirmUpload}
                 disabled={uploadLoading}
-                style={{backgroundColor: '#28a745', borderColor: '#28a745'}}
               >
                 {uploadLoading ? "Uploading..." : "Confirm Upload"}
               </button>

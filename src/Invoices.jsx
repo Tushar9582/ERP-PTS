@@ -648,7 +648,7 @@ const InvoiceList = () => {
                             icon={screenWidth < 400 ? null : <FileExcelOutlined />}
                             onClick={() => setIsExcelModalOpen(true)}
                             size={screenWidth < 576 ? 'small' : 'middle'}
-                            style={{ backgroundColor: '#52c41a', borderColor: '#52c41a' }}
+                            style={{ backgroundColor: '#1890ff', borderColor: '#1890ff' }}
                         >
                             {screenWidth > 400 ? 'Import Excel' : 'Excel'}
                         </Button>

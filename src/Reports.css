@@ -29,6 +29,19 @@
   border-color: #333333;
 }
 
+/* Summary cards layout for desktop */
+.summary-cards-container {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 15px;
+  justify-content: space-between;
+}
+
+.summary-card {
+  flex: 1;
+  min-width: 0; /* Allows cards to shrink properly */
+}
+
 /* Chart tooltip styling */
 .recharts-tooltip-wrapper {
   border-radius: 8px !important;
@@ -47,6 +60,11 @@
   .report-container {
       width: 100%;
       max-width: 100%;
+  }
+  
+  .summary-cards-container {
+      flex-direction: column;
+      gap: 15px;
   }
   
   /* Adjust card styles for mobile */

@@ -258,34 +258,38 @@ const Reports = () => {
       <div className="report-container">
         {/* Summary Cards */}
         <div className="row mb-4">
-          {[
-            { title: "Paid Invoices", amount: invoiceData.paid, color: "success", type: "paid" },
-            { title: "Pending Invoices", amount: invoiceData.pending, color: "danger", type: "pending" },
-            { title: "Total Leads", amount: leadsData.count, color: "primary", type: "leads" },
-            { title: "Total Clients", amount: customersData.count, color: "dark", type: "customers" },
-            { title: "Total Payments", amount: paymentData.totalPayments, color: "info", type: "payments" }
-          ].map((item, index) => (
-            <div className="col-md-3" key={index}>
-              <div className={`card shadow p-3 ${darkMode ? 'dark-card' : ''}`}>
-                <h6 className={`fw-bold ${darkMode ? 'text-light' : ''}`}>{item.title}</h6>
-                <div className="d-flex justify-content-between align-items-center">
-                  <span
-                    className={`badge bg-${item.color}`}
-                    style={{ fontSize: "14px" }}
-                  >
-                    {item.amount}
-                  </span>
-                  <button 
-                    className="btn btn-danger btn-sm"
-                    onClick={() => handleDelete(item.type)}
-                    disabled={item.amount === 0}
-                  >
-                    Delete All
-                  </button>
+          <div className="col-md-12">
+            <div className="summary-cards-container">
+              {[
+                { title: "Paid Invoices", amount: invoiceData.paid, color: "success", type: "paid" },
+                { title: "Pending Invoices", amount: invoiceData.pending, color: "danger", type: "pending" },
+                { title: "Total Leads", amount: leadsData.count, color: "primary", type: "leads" },
+                { title: "Total Clients", amount: customersData.count, color: "dark", type: "customers" },
+                { title: "Total Payments", amount: paymentData.totalPayments, color: "info", type: "payments" }
+              ].map((item, index) => (
+                <div className="summary-card" key={index}>
+                  <div className={`card shadow p-3 ${darkMode ? 'dark-card' : ''}`}>
+                    <h6 className={`fw-bold ${darkMode ? 'text-light' : ''}`}>{item.title}</h6>
+                    <div className="d-flex justify-content-between align-items-center">
+                      <span
+                        className={`badge bg-${item.color}`}
+                        style={{ fontSize: "14px" }}
+                      >
+                        {item.amount}
+                      </span>
+                      <button 
+                        className="btn btn-danger btn-sm"
+                        onClick={() => handleDelete(item.type)}
+                        disabled={item.amount === 0}
+                      >
+                        Delete All
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
 
         {/* Bar Chart */}
