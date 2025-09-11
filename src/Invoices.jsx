@@ -31,6 +31,28 @@ const validateCreatedBy = (value) => {
     return /^[A-Za-z\s]+$/.test(value);
 };
 
+// Validate file type before processing
+const validateFileType = (file) => {
+    // Allowed Excel file extensions and MIME types
+    const allowedExtensions = ['.xlsx', '.xls', '.csv'];
+    const allowedMimeTypes = [
+        'application/vnd.ms-excel',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'text/csv'
+    ];
+    
+    // Get file extension
+    const fileExtension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+    
+    // Check if extension is allowed
+    const isExtensionValid = allowedExtensions.includes(fileExtension);
+    
+    // Check if MIME type is allowed
+    const isMimeTypeValid = allowedMimeTypes.includes(file.type);
+    
+    return isExtensionValid || isMimeTypeValid;
+};
+
 const InvoiceList = () => {
     const { darkMode } = useContext(DarkModeContext);
     const [invoices, setInvoices] = useState([]);
@@ -320,6 +342,15 @@ const InvoiceList = () => {
             return;
         }
 
+        // Validate file type before processing
+        if (!validateFileType(file)) {
+            notification.error({
+                message: 'Invalid File Type',
+                description: 'Please upload only Excel files (.xlsx, .xls, .csv)',
+            });
+            return;
+        }
+
         const reader = new FileReader();
         reader.onload = async (e) => {
             const data = new Uint8Array(e.target.result);
@@ -337,6 +368,19 @@ const InvoiceList = () => {
             }
 
             const headers = excelData[0];
+            
+            // Check if the Excel file has the required columns
+            const requiredColumns = ['Number', 'Client', 'Company', 'Products', 'Person', 'Date', 'Invoice Date', 'Total', 'Status', 'Created By'];
+            const hasRequiredColumns = requiredColumns.every(col => headers.includes(col));
+            
+            if (!hasRequiredColumns) {
+                notification.error({
+                    message: 'Invalid File Format',
+                    description: 'The Excel file must contain these columns: Number, Client, Company, Products, Person, Date, Invoice Date, Total, Status, Created By',
+                });
+                return;
+            }
+
             const mappedInvoices = excelData.slice(1).map(row => {
                 const invoice = {};
                 row.forEach((cell, index) => {
@@ -724,13 +768,25 @@ const InvoiceList = () => {
             >
                 <p>Upload an Excel (.xlsx, .xls) file to automatically add invoices to the table. Make sure the headers match the column names (e.g., "Number", "Client", "Total").</p>
                 <p><strong>Note:</strong> The "Created By" field can only contain letters and spaces.</p>
+                <p><strong>Required columns:</strong> Number, Client, Company, Products, Person, Date, Invoice Date, Total, Status, Created By</p>
                 <Upload
                     name="excelFile"
-                    accept=".xlsx,.xls"
+                    accept=".xlsx,.xls,.csv"
                     showUploadList={false}
                     customRequest={({ file, onSuccess }) => {
                         handleExcelUpload(file);
                         onSuccess();
+                    }}
+                    beforeUpload={(file) => {
+                        // Validate file type before upload
+                        if (!validateFileType(file)) {
+                            notification.error({
+                                message: 'Invalid File Type',
+                                description: 'Please upload only Excel files (.xlsx, .xls, .csv)',
+                            });
+                            return Upload.LIST_IGNORE; // Prevent upload
+                        }
+                        return true; // Allow upload
                     }}
                 >
                     <Button icon={<UploadOutlined />}>Click to Upload</Button>

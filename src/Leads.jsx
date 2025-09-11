@@ -157,9 +157,44 @@ const Leads = () => {
     }
   };
 
+  // Validate file type before processing
+  const validateFileType = (file) => {
+    // Allowed Excel file extensions and MIME types
+    const allowedExtensions = ['.xlsx', '.xls', '.csv'];
+    const allowedMimeTypes = [
+      'application/vnd.ms-excel',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'text/csv'
+    ];
+    
+    // Get file extension
+    const fileExtension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+    
+    // Check if extension is allowed
+    const isExtensionValid = allowedExtensions.includes(fileExtension);
+    
+    // Check if MIME type is allowed
+    const isMimeTypeValid = allowedMimeTypes.includes(file.type);
+    
+    return isExtensionValid || isMimeTypeValid;
+  };
+
   const handleFileUpload = (e) => {
     const file = e.target.files[0];
     if (!file) return;
+
+    // Validate file type before processing
+    if (!validateFileType(file)) {
+      Swal.fire({
+        title: "Invalid File Type",
+        text: "Please upload only Excel files (.xlsx, .xls, .csv)",
+        icon: "error",
+        confirmButtonText: "OK"
+      });
+      // Reset the file input
+      e.target.value = '';
+      return;
+    }
 
     setUploadLoading(true);
     const reader = new FileReader();
@@ -172,34 +207,50 @@ const Leads = () => {
         const jsonData = XLSX.utils.sheet_to_json(worksheet);
 
         if (!jsonData.length) {
-      Swal.fire("Error", "Excel file is empty", "error");
-      return;
-    }
+          Swal.fire("Error", "Excel file is empty", "error");
+          return;
+        }
 
-    const mappedData = jsonData.map((row, i) => ({
-      id: `temp-${i}`,
-      name: row.Name || row.name || "",
-      email: (row.Email || row.email || "").toLowerCase(),
-      branch: row.Branch || row.branch || "",
-      type: row.Type || row.type || "",
-      phone: String(row.Phone || row.phone || "")
-    }));
+        // Check if the Excel file has the required columns
+        const expectedColumns = ['Name', 'Email', 'Branch', 'Type', 'Phone'];
+        const firstRow = jsonData[0];
+        const hasRequiredColumns = expectedColumns.some(col => Object.keys(firstRow).includes(col));
+        
+        if (!hasRequiredColumns) {
+          Swal.fire({
+            title: "Invalid File Format",
+            text: "The Excel file must contain these columns: Name, Email, Branch, Type, Phone",
+            icon: "error",
+            confirmButtonText: "OK"
+          });
+          setUploadLoading(false);
+          return;
+        }
 
-    setPreviewData(mappedData);
-    setIsPreviewOpen(true);
-  } catch (error) {
-    Swal.fire("Error", "Invalid Excel file format", "error");
-  } finally {
-    setUploadLoading(false);
-  }
-};
+        const mappedData = jsonData.map((row, i) => ({
+          id: `temp-${i}`,
+          name: row.Name || row.name || "",
+          email: (row.Email || row.email || "").toLowerCase(),
+          branch: row.Branch || row.branch || "",
+          type: row.Type || row.type || "",
+          phone: String(row.Phone || row.phone || "")
+        }));
 
-reader.onerror = () => {
-  Swal.fire("Error", "Failed to read file", "error");
-  setUploadLoading(false);
-};
+        setPreviewData(mappedData);
+        setIsPreviewOpen(true);
+      } catch (error) {
+        Swal.fire("Error", "Invalid Excel file format", "error");
+      } finally {
+        setUploadLoading(false);
+      }
+    };
 
-reader.readAsArrayBuffer(file);
+    reader.onerror = () => {
+      Swal.fire("Error", "Failed to read file", "error");
+      setUploadLoading(false);
+    };
+
+    reader.readAsArrayBuffer(file);
   };
 
   const confirmUpload = async () => {
@@ -223,7 +274,7 @@ reader.readAsArrayBuffer(file);
         })
       );
 
-      Swal.fire("Success", `${validLeads.length} leads uploaded`, "success");
+      Swal.fire("Success", `${validLeads.length} leads uploaded successfully`, "success");
       setIsPreviewOpen(false);
       setPreviewData([]);
     } catch (error) {

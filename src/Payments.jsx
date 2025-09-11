@@ -521,8 +521,7 @@ const Payments = ({ onSelectPayment }) => {
             <Button 
               danger
               icon={<DeleteOutlined />}
-              onClick极速赛车开奖结果记录官网
-={handleDelete}
+              onClick={handleDelete}
               style={{
                 flex: screens.xs ? 1 : 'none',
                 padding: '0 16px',
@@ -840,10 +839,12 @@ rowSelection={
         }
         
         .dark-datepicker-dropdown .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner {
-          background-color: #177ddc !important;
+          background-color: #177dd极速赛车开奖结果记录官网
+c !important;
         }
         
-        .dark-datepicker-dropdown .ant-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner,
+        .dark-datepicker-dropdown .ant极速赛车开奖结果记录官网
+-picker-cell-in-view.ant-picker-cell-range-start .ant-picker-cell-inner,
         .dark-datepicker-dropdown .ant-picker-cell-in-view.ant-picker-cell-range-end .ant-picker-cell-inner {
           background-color: #177ddc !important;
         }
@@ -857,7 +858,8 @@ rowSelection={
           color: #f1f1f1 !important;
         }
         
-        .dark-table .ant-table-thead > tr > th {
+        .dark-table .ant-table-thead > tr >极速赛车开奖结果记录官网
+ th {
           background-color: #1d1d1d !important;
           color: #f1f1f1 !important;
           border-bottom-color: #444 !important;
@@ -874,8 +876,7 @@ rowSelection={
         }
         
         .dark-table .ant-checkbox-inner {
-          background-color: #2d极速赛车开奖结果记录官网
-2d2d !important;
+          background-color: #2d2d2d !important;
           border-color: #555 !important;
         }
         
@@ -894,7 +895,8 @@ rowSelection={
           border: 1px solid #444 !important;
         }
         
-        .dark-modal .ant-modal-title {
+        .极速赛车开奖结果记录官网
+dark-modal .ant-modal-title {
           color: #f1f1f1 !important;
         }
         
@@ -903,8 +905,7 @@ rowSelection={
         }
         
         .dark-modal .ant-modal-close:hover {
-          color: #177dd极速赛车开奖结果记录官网
-c !important;
+          color: #177ddc !important;
         }
         
         .dark-modal-content {
@@ -917,7 +918,8 @@ c !important;
         }
         
         .dark-button {
-          background-color: #2d2d2d !important;
+          background-color: #2d2极速赛车开奖结果记录官网
+d2d !important;
           color: #f1f1f1 !important;
           border-color: #555 !important;
         }
@@ -999,8 +1001,7 @@ c !important;
           }
           
           .ant-table-cell {
-            padding: 8极速赛车开奖结果记录官网
-px !important;
+            padding: 8px !important;
           }
           
           .mobile-payment-card {
