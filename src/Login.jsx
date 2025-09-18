@@ -358,7 +358,7 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errors, setErrors] = useState({});
-  const [isSignUp, setIsSignUp] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(true);
   const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
   const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
   const [resetPasswordMode, setResetPasswordMode] = useState(false);
@@ -396,20 +396,18 @@ function Login() {
               const signupDate = localStorage.getItem('signupDate');
               if (signupDate) {
                 const signupTime = parseInt(signupDate);
-                const fifteenDaysInMs = 15 * 24 * 60 * 60 * 1000; // 15 days in milliseconds
+                const fifteenDaysInMs = 15 * 24 * 60 * 60 * 1000;
                 const currentTime = Date.now();
                 
                 if (currentTime - signupTime > fifteenDaysInMs) {
                   setShowSubscriptionModal(true);
                 }
-              } else {
-                // First time user, set signup date
+                } else {
                 localStorage.setItem('signupDate', Date.now().toString());
               }
             }
           }
         } else {
-          // For demo purposes, check if we should show the modal based on localStorage
           const signupDate = localStorage.getItem('signupDate');
           if (signupDate) {
             const signupTime = parseInt(signupDate);
@@ -461,12 +459,10 @@ function Login() {
       return;
     }
 
-    // Store user details in localStorage
     localStorage.setItem('userEmail', user.email);
     localStorage.setItem('userName', user.displayName || user.email.split('@')[0]);
     localStorage.setItem('userId', user.uid);
     
-    // Set signup date for new users
     if (!localStorage.getItem('signupDate')) {
       localStorage.setItem('signupDate', Date.now().toString());
     }
@@ -542,17 +538,14 @@ function Login() {
       return 'Password must be at least 8 characters';
     }
     
-    // Check for at least 1 uppercase letter
     if (!/(?=.*[A-Z])/.test(password)) {
       return 'Password must contain at least 1 uppercase letter';
     }
     
-    // Check for at least 1 special character
     if (!/(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?])/.test(password)) {
       return 'Password must contain at least 1 special character';
     }
     
-    // Check for at least 1 number
     if (!/(?=.*[0-9])/.test(password)) {
       return 'Password must contain at least 1 number';
     }
@@ -769,7 +762,7 @@ function Login() {
   }
 
   return (
-    <div className="auth-container split-layout">
+    <div className="auth-container">
       <SubscriptionModal 
         show={showSubscriptionModal}
         onSubscribe={handleSubscribe}
@@ -782,177 +775,224 @@ function Login() {
         onSendResetEmail={handleSendResetEmail}
       />
       
-      <div className="auth-form-section">
-        <div className="auth-card">
-          <div className="auth-header">
-            <h1>{isSignUp ? 'Create Account' : 'Welcome Back'}</h1>
-            <p>{isSignUp ? 'Get started with your ERP account' : 'Sign in to continue to your ERP dashboard'}</p>
-          </div>
+      <div className="auth-container-wrapper">
+        <div className="auth-form-container">
+          <div className="auth-card">
+            <div className="auth-header">
+              <h1>{isSignUp ? 'Create Account' : 'Login'}</h1>
+              <p>{isSignUp ? 'Start your 15-day free trial today!' : 'Welcome back! Please login to your account.'}</p>
+            </div>
 
-          <div className="auth-body">
-            {errors.form && (
-              <div className="alert alert-danger">
-                {errors.form}
+            <div className="auth-body">
+              {errors.form && (
+                <div className="alert alert-danger">
+                  {errors.form}
+                </div>
+              )}
+
+              <div className="social-login">
+                <div className="social-option" onClick={handleGoogleSignIn}>
+                  <FaGoogle className="social-icon" />
+                  {googleLoading ? 'Signing in...' : (isSignUp ? 'Sign up with Google' : 'Login with Google')}
+                </div>
               </div>
-            )}
 
-            <form onSubmit={isSignUp ? handleSignUp : handleLogin}>
-              {isSignUp && (
-                <div className="form-row">
-                  <div className="form-group">
-                    <input
-                      type="text"
-                      id="firstName"
-                      className={`form-control ${errors.firstName ? 'is-invalid' : ''}`}
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
-                      placeholder="First Name"
-                      required
-                    />
-                    {errors.firstName && <div className="invalid-feedback">{errors.firstName}</div>}
+              <div className="divider">
+                <span>or</span>
+              </div>
+
+              {isSignUp ? (
+                <form onSubmit={handleSignUp}>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <input
+                        type="text"
+                        id="firstName"
+                        className={`form-control ${errors.firstName ? 'is-invalid' : ''}`}
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        placeholder="First Name"
+                        required
+                      />
+                      {errors.firstName && <div className="invalid-feedback">{errors.firstName}</div>}
+                    </div>
+
+                    <div className="form-group">
+                      <input
+                        type="text"
+                        id="lastName"
+                        className={`form-control ${errors.lastName ? 'is-invalid' : ''}`}
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        placeholder="Last Name"
+                        required
+                      />
+                      {errors.lastName && <div className="invalid-feedback">{errors.lastName}</div>}
+                    </div>
                   </div>
 
                   <div className="form-group">
                     <input
-                      type="text"
-                      id="lastName"
-                      className={`form-control ${errors.lastName ? 'is-invalid' : ''}`}
-                      value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
-                      placeholder="Last Name"
+                      type="email"
+                      id="email"
+                      className={`form-control ${errors.email ? 'is-invalid' : ''}`}
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Email address"
                       required
                     />
-                    {errors.lastName && <div className="invalid-feedback">{errors.lastName}</div>}
+                    {errors.email && <div className="invalid-feedback">{errors.email}</div>}
                   </div>
-                </div>
+
+                  <div className="form-group">
+                    <input
+                      type="tel"
+                      id="phoneNumber"
+                      className={`form-control ${errors.phoneNumber ? 'is-invalid' : ''}`}
+                      value={phoneNumber}
+                      onChange={(e) => setPhoneNumber(e.target.value)}
+                      placeholder="Phone Number"
+                      required
+                    />
+                    {errors.phoneNumber && <div className="invalid-feedback">{errors.phoneNumber}</div>}
+                  </div>
+
+                  <div className="form-group">
+                    <div className="input-with-icon">
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        id="password"
+                        className={`form-control ${errors.password ? 'is-invalid' : ''}`}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Password"
+                        required
+                      />
+                      <span className="input-icon" onClick={togglePasswordVisibility}>
+                        {showPassword ? <FaEyeSlash /> : <FaEye />}
+                      </span>
+                    </div>
+                    {errors.password && <div className="invalid-feedback">{errors.password}</div>}
+                    
+                    {password && <PasswordValidation password={password} />}
+                  </div>
+
+                  <div className="form-group">
+                    <div className="input-with-icon">
+                      <input
+                        type={showConfirmPassword ? 'text' : 'password'}
+                        id="confirmPassword"
+                        className={`form-control ${errors.confirmPassword ? 'is-invalid' : ''}`}
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder="Confirm Password"
+                        required
+                      />
+                      <span className="input-icon" onClick={toggleConfirmPasswordVisibility}>
+                        {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
+                      </span>
+                    </div>
+                    {errors.confirmPassword && <div className="invalid-feedback">{errors.confirmPassword}</div>}
+                  </div>
+
+                  <div className="action-card primary" onClick={handleSignUp}>
+                    {isLoading ? (
+                      <div className="loading-spinner">
+                        <span className="spinner"></span>
+                        Creating account...
+                      </div>
+                    ) : (
+                      'Start Free Trial'
+                    )}
+                  </div>
+                </form>
+              ) : (
+                <form onSubmit={handleLogin}>
+                  <div className="form-group">
+                    <input
+                      type="email"
+                      id="loginEmail"
+                      className={`form-control ${errors.email ? 'is-invalid' : ''}`}
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Email address"
+                      required
+                    />
+                    {errors.email && <div className="invalid-feedback">{errors.email}</div>}
+                  </div>
+
+                  <div className="form-group">
+                    <div className="input-with-icon">
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        id="loginPassword"
+                        className={`form-control ${errors.password ? 'is-invalid' : ''}`}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Password"
+                        required
+                      />
+                      <span className="input-icon" onClick={togglePasswordVisibility}>
+                        {showPassword ? <FaEyeSlash /> : <FaEye />}
+                      </span>
+                    </div>
+                    {errors.password && <div className="invalid-feedback">{errors.password}</div>}
+                  </div>
+
+                  <div className="forgot-password-link">
+                    <span 
+                      className="clickable-text" 
+                      onClick={() => setShowForgotPasswordModal(true)}
+                    >
+                      Forgot Password?
+                    </span>
+                  </div>
+
+                  <div className="action-card primary" onClick={handleLogin}>
+                    {isLoading ? (
+                      <div className="loading-spinner">
+                        <span className="spinner"></span>
+                        Logging in...
+                      </div>
+                    ) : (
+                      'Login'
+                    )}
+                  </div>
+                </form>
               )}
 
-              <div className="form-group">
-                <input
-                  type="email"
-                  id="email"
-                  className={`form-control ${errors.email ? 'is-invalid' : ''}`}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Email address"
-                  required
-                />
-                {errors.email && <div className="invalid-feedback">{errors.email}</div>}
-              </div>
-
-              {isSignUp && (
-                <div className="form-group">
-                  <input
-                    type="tel"
-                    id="phoneNumber"
-                    className={`form-control ${errors.phoneNumber ? 'is-invalid' : ''}`}
-                    value={phoneNumber}
-                    onChange={(e) => setPhoneNumber(e.target.value)}
-                    placeholder="Phone Number"
-                    required
-                  />
-                  {errors.phoneNumber && <div className="invalid-feedback">{errors.phoneNumber}</div>}
-                </div>
-              )}
-
-              <div className="form-group">
-                <div className="input-with-icon">
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    id="password"
-                    className={`form-control ${errors.password ? 'is-invalid' : ''}`}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Password"
-                    required
-                  />
-                  <span className="input-icon" onClick={togglePasswordVisibility}>
-                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+              <div className="auth-switch">
+                <p>
+                  {isSignUp ? 'Already have an account?' : "Don't have an account?"}
+                  <span className="clickable-text" onClick={toggleSignUpMode}>
+                    {isSignUp ? 'Login' : 'Sign Up'}
                   </span>
-                </div>
-                {errors.password && <div className="invalid-feedback">{errors.password}</div>}
-                
-                {isSignUp && password && <PasswordValidation password={password} />}
-                
-                {!isSignUp && (
-                  <div className="password-assist">
-                    <span className="clickable-text" onClick={() => setShowForgotPasswordModal(true)}>
-                      Forgot your password?
-                    </span>
-                  </div>
-                )}
+                </p>
               </div>
-
-              {isSignUp && (
-                <div className="form-group">
-                  <div className="input-with-icon">
-                    <input
-                      type={showConfirmPassword ? 'text' : 'password'}
-                      id="confirmPassword"
-                      className={`form-control ${errors.confirmPassword ? 'is-invalid' : ''}`}
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      placeholder="Confirm Password"
-                      required
-                    />
-                    <span className="input-icon" onClick={toggleConfirmPasswordVisibility}>
-                      {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
-                    </span>
-                  </div>
-                  {errors.confirmPassword && <div className="invalid-feedback">{errors.confirmPassword}</div>}
-                </div>
-              )}
-
-              <div className="action-card primary" onClick={isSignUp ? handleSignUp : handleLogin}>
-                {isLoading ? (
-                  <div className="loading-spinner">
-                    <span className="spinner"></span>
-                    {isSignUp ? 'Creating account...' : 'Signing in...'}
-                  </div>
-                ) : (
-                  isSignUp ? 'Create Account' : 'Sign In'
-                )}
-              </div>
-            </form>
-
-            <div className="divider">
-              <span>or continue with</span>
-            </div>
-
-            <div className="social-login">
-              <div className="social-option" onClick={handleGoogleSignIn}>
-                <FaGoogle className="social-icon" />
-                {googleLoading ? 'Signing in...' : (isSignUp ? 'Sign up with Google' : 'Sign in with Google')}
-              </div>
-            </div>
-
-            <div className="auth-switch">
-              <p>
-                {isSignUp ? 'Already have an account?' : "Don't have an account?"} 
-                <span className="clickable-text" onClick={toggleSignUpMode}>
-                  {isSignUp ? 'Sign in' : 'Sign up'}
-                </span>
-              </p>
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="auth-info-section">
-        <div className="info-content">
-          <div className="logo">
-            <img src={logoImage} alt="ERP Logo" />
-            <h2>EXPLORATION</h2>
-          </div>
-          <div className="info-text">
-            <p>
-              ERP is the backbone of business efficiency — integrating data, people, 
-              and processes into a single source of truth.
-            </p>
-          </div>
-          <div className="trial-info">
-            <p><strong>15-day free trial</strong> for new users</p>
-            <p>Subscribe to continue after trial period</p>
+        <div className="auth-info-container">
+          <div className="info-content">
+            <div className="image-container">
+              <div className="placeholder-image">
+                <img src="./ERPI1.png" alt="ERP Logo" width="500" height="600" />
+
+                  <rect width="200" height="200" fill="#F1F5F9" />
+                  <circle cx="100" cy="85" r="30" fill="#3B82F6" />
+                  <path d="M140 150C140 127.909 122.091 110 100 110C77.9086 110 60 127.909 60 150H140Z" fill="#3B82F6" />
+                  <rect x="50" y="40" width="100" height="20" rx="10" fill="#E2E8F0" />
+                  <rect x="30" y="70" width="140" height="10" rx="5" fill="#E2E8F0" />
+                  <rect x="30" y="85" width="140" height="10" rx="5" fill="#E2E8F0" />
+                  <rect x="30" y="100" width="100" height="10" rx="5" fill="#E2E8F0" />
+                
+              </div>
+            </div>
+            {/* <div className="info-text">
+              <h2>Start your 15-day free trial today!</h2>
+              <p>Experience the full power of Pulse ERP with no commitment</p>
+            </div> */}
           </div>
         </div>
       </div>
